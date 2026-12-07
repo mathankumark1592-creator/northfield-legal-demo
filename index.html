@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northfield Legal | Book a Consultation (Demo)</title>
+<meta name="description" content="Demo law-firm website with a conversion-focused consultation booking form. Built with HTML, CSS and vanilla JavaScript.">
+<style>
+  :root{
+    --navy:#14213d; --navy-2:#1d3057; --gold:#b8893b; --gold-d:#8f6724;
+    --ink:#1f2937; --muted:#5b6472; --bg:#faf8f4; --card:#fff; --line:#e6e1d6; --err:#b42318; --ok:#067647;
+    --radius:12px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--navy);line-height:1.2;margin:0 0 .5em}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .skip{position:absolute;left:-999px;top:0;background:var(--gold);color:#fff;padding:10px 14px;z-index:20}
+  .skip:focus{left:10px;top:10px}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+  header.site{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{font-family:Georgia,serif;font-weight:700;font-size:1.25rem;color:var(--navy);text-decoration:none}
+  .logo span{color:var(--gold)}
+  .nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+  .nav ul a{text-decoration:none;font-size:.95rem;color:var(--muted)}
+  .nav ul a:hover{color:var(--navy)}
+  .btn{display:inline-block;background:var(--gold);color:#fff;border:0;border-radius:10px;padding:13px 22px;font-weight:600;font-size:1rem;text-decoration:none;cursor:pointer}
+  .btn:hover{background:var(--gold-d)}
+  .btn.ghost{background:transparent;border:2px solid #fff;color:#fff}
+  .btn.ghost:hover{background:rgba(255,255,255,.12)}
+  .logo,.nav ul a,.nav .btn{white-space:nowrap}
+  .nav .btn{padding:10px 16px;font-size:.92rem}
+  @media (max-width:900px){.nav ul{display:none}}
+
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;padding:72px 0 80px}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  .hero h1{color:#fff;font-size:clamp(2rem,5vw,3.1rem)}
+  .hero p{color:#d6dbe8;font-size:1.1rem;max-width:34em}
+  .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+  .trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;color:#c6cde0;font-size:.9rem;list-style:none;padding:0}
+  .trust li::before{content:"✓ ";color:var(--gold)}
+  .hero-card{background:#fff;color:var(--ink);border-radius:var(--radius);padding:26px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+  .hero-card h2{font-size:1.25rem;margin-bottom:.3em}
+  .hero-card p{color:var(--muted);font-size:.95rem;margin:0 0 14px}
+  @media (max-width:860px){.hero-grid{grid-template-columns:1fr}.hero{padding:48px 0 56px}}
+
+  section{padding:68px 0}
+  .lead{color:var(--muted);max-width:40em}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin-top:28px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .card h3{font-size:1.15rem}
+  .card p{color:var(--muted);margin:0;font-size:.97rem}
+  .icon{width:42px;height:42px;border-radius:10px;background:#f3ead8;color:var(--gold-d);display:grid;place-items:center;font-size:1.2rem;margin-bottom:14px}
+
+  .about{background:#fff;border-block:1px solid var(--line)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .stat{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-align:center}
+  .stat b{display:block;font-family:Georgia,serif;font-size:1.9rem;color:var(--navy)}
+  .stat span{font-size:.85rem;color:var(--muted)}
+  @media (max-width:760px){.about-grid{grid-template-columns:1fr}}
+
+  .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:28px}
+  blockquote{margin:0;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:var(--radius);padding:22px}
+  blockquote footer{margin-top:10px;color:var(--muted);font-size:.9rem}
+
+  .booking{background:var(--navy);color:#fff}
+  .booking h2{color:#fff}
+  .booking-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:start}
+  .booking .lead{color:#c6cde0}
+  .steps{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:14px}
+  .steps li{display:flex;gap:12px;color:#d6dbe8}
+  .steps b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-size:.85rem}
+  @media (max-width:860px){.booking-grid{grid-template-columns:1fr}}
+
+  form.book{background:#fff;color:var(--ink);border-radius:var(--radius);padding:26px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:560px){.row{grid-template-columns:1fr}}
+  .field{margin-bottom:14px}
+  label{display:block;font-weight:600;font-size:.9rem;margin-bottom:5px;color:var(--navy)}
+  input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1.5px solid #cfc8b8;border-radius:8px;background:#fff;color:var(--ink)}
+  textarea{min-height:104px;resize:vertical}
+  input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(184,137,59,.25)}
+  .field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--err)}
+  .error{display:none;color:var(--err);font-size:.82rem;margin-top:4px}
+  .field.invalid .error{display:block}
+  .note{font-size:.8rem;color:var(--muted);margin:10px 0 0}
+  .hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+  .success{display:none;background:#ecfdf3;border:1px solid #abefc6;color:var(--ok);border-radius:10px;padding:18px}
+  .success h3{color:var(--ok);font-size:1.1rem}
+  .success p{margin:0;color:#054f31}
+  form.sent .fields{display:none}
+  form.sent .success{display:block}
+
+  footer.site{background:#0e1730;color:#aeb7cc;padding:34px 0;font-size:.9rem}
+  footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .demo-bar{background:#fff7e0;color:#7a5b00;text-align:center;font-size:.82rem;padding:7px 12px;border-bottom:1px solid #f0dca0}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo-bar">Demo project &ndash; fictional firm created as a portfolio sample. No data is sent anywhere.</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top">Northfield <span>Legal</span></a>
+    <nav aria-label="Main"><ul>
+      <li><a href="#practice">Practice Areas</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#reviews">Client Words</a></li>
+      <li><a href="#book">Contact</a></li>
+    </ul></nav>
+    <a class="btn" href="#book">Book a Consultation</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Clear legal advice, from the very first conversation.</h1>
+      <p>Tell us what you are facing. We will review your situation and call you back at a time that suits you, usually within one business day.</p>
+      <div class="cta">
+        <a class="btn" href="#book">Book a free consultation</a>
+        <a class="btn ghost" href="#practice">See practice areas</a>
+      </div>
+      <ul class="trust">
+        <li>Confidential by default</li>
+        <li>Reply within 1 business day</li>
+        <li>No obligation</li>
+      </ul>
+    </div>
+    <aside class="hero-card" aria-label="Quick contact">
+      <h2>Not sure where to start?</h2>
+      <p>Share a few details and we will point you in the right direction.</p>
+      <a class="btn" href="#book" style="width:100%;text-align:center">Start your enquiry</a>
+    </aside>
+  </div>
+</section>
+
+<section id="practice">
+  <div class="wrap">
+    <h2>Practice areas</h2>
+    <p class="lead">Focused help in the areas where people most often need a lawyer.</p>
+    <div class="cards">
+      <article class="card"><div class="icon" aria-hidden="true">🏠</div><h3>Property &amp; Tenancy</h3><p>Purchases, leases, boundary and landlord–tenant disputes handled step by step.</p></article>
+      <article class="card"><div class="icon" aria-hidden="true">👪</div><h3>Family Law</h3><p>Divorce, custody and agreements, handled with discretion and care.</p></article>
+      <article class="card"><div class="icon" aria-hidden="true">💼</div><h3>Business &amp; Contracts</h3><p>Contracts, partnerships and disputes, so your business can keep moving.</p></article>
+      <article class="card"><div class="icon" aria-hidden="true">⚖️</div><h3>Injury &amp; Compensation</h3><p>Honest guidance on your options after an accident or injury.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <h2>A small firm that picks up the phone</h2>
+      <p class="lead">Northfield Legal is built around plain language and quick replies. You get one point of contact, regular updates and a clear explanation of costs before any work begins.</p>
+    </div>
+    <div class="stats" role="list">
+      <div class="stat" role="listitem"><b>15+</b><span>years of practice</span></div>
+      <div class="stat" role="listitem"><b>1 day</b><span>typical reply</span></div>
+      <div class="stat" role="listitem"><b>100%</b><span>confidential</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <h2>What clients say</h2>
+    <p class="lead">Sample testimonials for the demo layout.</p>
+    <div class="quotes">
+      <blockquote>“They explained everything in plain English and called back the same day.”<footer>Sample client, property matter</footer></blockquote>
+      <blockquote>“Booking was simple. I filled in one short form and had a call the next morning.”<footer>Sample client, contract dispute</footer></blockquote>
+      <blockquote>“Calm, clear and always honest about the costs.”<footer>Sample client, family matter</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="book">
+  <div class="wrap booking-grid">
+    <div>
+      <h2>Book a consultation</h2>
+      <p class="lead">One short form. We will confirm by email and call you at your preferred time.</p>
+      <ol class="steps">
+        <li><b>1</b><span>Send us a few details about your situation.</span></li>
+        <li><b>2</b><span>Get an instant confirmation by email.</span></li>
+        <li><b>3</b><span>We call you at the time you chose.</span></li>
+      </ol>
+    </div>
+
+    <form class="book" id="bookForm" novalidate aria-labelledby="formTitle">
+      <h3 id="formTitle" class="sr" style="font-size:1.2rem">Your details</h3>
+      <div class="fields">
+        <div class="row">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" autocomplete="name" required aria-describedby="name-e">
+            <span class="error" id="name-e">Please enter your name.</span>
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="phone-e" placeholder="+1 555 123 4567">
+            <span class="error" id="phone-e">Please enter a valid phone number.</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-e">
+          <span class="error" id="email-e">Please enter a valid email address.</span>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="area">Legal issue</label>
+            <select id="area" name="area" required aria-describedby="area-e">
+              <option value="">Select one…</option>
+              <option>Property &amp; Tenancy</option>
+              <option>Family Law</option>
+              <option>Business &amp; Contracts</option>
+              <option>Injury &amp; Compensation</option>
+              <option>Something else</option>
+            </select>
+            <span class="error" id="area-e">Please choose an option.</span>
+          </div>
+          <div class="field">
+            <label for="time">Preferred contact time</label>
+            <select id="time" name="time" required aria-describedby="time-e">
+              <option value="">Select one…</option>
+              <option>Morning (9–12)</option>
+              <option>Afternoon (12–5)</option>
+              <option>Evening (5–8)</option>
+            </select>
+            <span class="error" id="time-e">Please choose a time.</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="msg">Briefly, what is happening? <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+          <textarea id="msg" name="msg" maxlength="1000"></textarea>
+        </div>
+        <div class="hp" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <button class="btn" type="submit" style="width:100%">Request my consultation</button>
+        <p class="note">Your details are kept confidential. In this demo nothing is sent or stored.</p>
+      </div>
+
+      <div class="success" role="status" aria-live="polite" tabindex="-1" id="ok">
+        <h3>Thank you, <span id="okName"></span>.</h3>
+        <p>Your request is in. A confirmation would be emailed to <b id="okMail"></b>, and we would call you in the <b id="okTime"></b> window.</p>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© <span id="yr"></span> Northfield Legal (fictional demo)</span>
+    <span>Built with HTML, CSS &amp; vanilla JavaScript</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  var form = document.getElementById('bookForm');
+
+  function setInvalid(input, bad){
+    var f = input.closest('.field');
+    f.classList.toggle('invalid', bad);
+    input.setAttribute('aria-invalid', bad ? 'true' : 'false');
+  }
+  var rules = {
+    name:  function(v){ return v.trim().length >= 2; },
+    phone: function(v){ return /^[+()\d][\d\s().-]{6,}$/.test(v.trim()); },
+    email: function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); },
+    area:  function(v){ return v !== ''; },
+    time:  function(v){ return v !== ''; }
+  };
+
+  Object.keys(rules).forEach(function(k){
+    var el = form.elements[k];
+    el.addEventListener('blur', function(){ setInvalid(el, !rules[k](el.value)); });
+    el.addEventListener('input', function(){
+      if (el.closest('.field').classList.contains('invalid')) setInvalid(el, !rules[k](el.value));
+    });
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (form.elements.website.value) return;           // honeypot: bots fill this
+    var firstBad = null;
+    Object.keys(rules).forEach(function(k){
+      var el = form.elements[k], bad = !rules[k](el.value);
+      setInvalid(el, bad);
+      if (bad && !firstBad) firstBad = el;
+    });
+    if (firstBad){ firstBad.focus(); return; }
+
+    document.getElementById('okName').textContent = form.elements.name.value.trim().split(' ')[0];
+    document.getElementById('okMail').textContent = form.elements.email.value.trim();
+    document.getElementById('okTime').textContent = form.elements.time.value.toLowerCase();
+    form.classList.add('sent');
+    document.getElementById('ok').focus();
+  });
+})();
+</script>
+</body>
+</html>
